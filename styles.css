@@ -777,6 +777,33 @@ button {
   grid-column: span 3;
 }
 
+/* Tek kalan proje: tam genişlik, medya solda, metin sağda */
+.work-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.work-card.wide > .work-top {
+  grid-column: 1 / -1;
+}
+
+.work-card.wide > .case-media {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+}
+
+.work-card.wide > h3,
+.work-card.wide > p {
+  grid-column: 2;
+  padding-left: var(--space-6);
+}
+
+.work-card.wide > h3 {
+  margin-top: var(--space-6);
+}
+
 .work-card > h3 {
   margin-top: var(--space-5);
   padding: 0 var(--space-5);
@@ -1652,6 +1679,19 @@ button {
 
   .works-grid {
     grid-template-columns: 1fr;
+  }
+
+  .work-card.wide {
+    display: flex;
+  }
+
+  .work-card.wide > h3,
+  .work-card.wide > p {
+    padding-left: var(--space-5);
+  }
+
+  .work-card.wide > h3 {
+    margin-top: var(--space-5);
   }
 
   .video-grid {
